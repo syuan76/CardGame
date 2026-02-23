@@ -36,6 +36,42 @@ public class GameView extends JFrame {
             g.drawString("- If the deck is empty and neither player can make anymore progress, the game is over and the", 20, 440);
             g.drawString("  winner is determined by the player with the least amount of cards in their hand.", 20, 470);
             g.drawString("- First to get rid of all their cards wins. Good luck, and have fun!", 20, 510);
+            g.setColor(Color.MAGENTA);
+            g.setFont(new Font("Serif", Font.PLAIN, 40));
+            g.drawString("Start by entering your names in the console!", 150, 600);
+        } else if (backend.getState() == Game.STATE_MAIN) {
+            g.setColor(Color.WHITE);
+            g.fillRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+            g.setColor(Color.BLUE);
+            g.setFont(new Font("Serif", Font.BOLD, 25));
+            g.drawString(backend.getPlayer1().getName(), 25, 60);
+            for (int i = 0; i < backend.getPlayer1().getHand().size(); i++) {
+                g.drawImage(backend.getPlayer1().getHand().get(i).getImage(), 25 + 20*i, 75, 965/8, 1358/8, this);
+            }
+            g.drawString(backend.getPlayer2().getName(), 25, WINDOW_HEIGHT - 37);
+            for (int i = 0; i < backend.getPlayer2().getHand().size(); i++) {
+                g.drawImage(backend.getPlayer2().getHand().get(i).getImage(), 25 + 20*i, WINDOW_HEIGHT - 200, 965/8, 1358/8, this);
+            }
+        } else if (backend.getState() == Game.STATE_END) {
+            g.setColor(Color.WHITE);
+            g.fillRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+            g.setColor(Color.BLUE);
+            g.setFont(new Font("Serif", Font.BOLD, 50));
+            g.drawString("GAME OVER", 150, 100);
+            if (backend.getWinner() == 1) {
+                g.drawString(backend.getPlayer1().getName(), 150, 300);
+            } else if (backend.getWinner() == 2) {
+                g.drawString(backend.getPlayer2().getName(), 150, 300);
+            } else if (backend.getWinner() == 3) {
+                g.drawString("The deck is empty and neither player can make progress anymore! The winner will be the one with the smallest number of cards in their hand.", 150, 300);
+                if (backend.getPlayer1().getHand().size() > backend.getPlayer2().getHand().size()) {
+                    g.drawString(backend.getPlayer1().getName() + " won!", 250, 350);
+                } else if (backend.getPlayer2().getHand().size() > backend.getPlayer1().getHand().size()) {
+                    g.drawString(backend.getPlayer2().getName() + " won!", 250, 350);
+                } else {
+                    g.drawString("Tie!", 250, 350);
+                }
+            }
         }
     }
 }

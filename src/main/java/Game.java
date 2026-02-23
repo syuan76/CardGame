@@ -36,12 +36,23 @@ public class Game {
         return state;
     }
 
+    public Player getPlayer1() {
+        return player1;
+    }
+
+    public Player getPlayer2() {
+        return player2;
+    }
+
     public void playGame() {
         printInstructions();
 
-        state = STATE_MAIN;
         this.deck.shuffle();
         getPlayerNames();
+
+        state = STATE_MAIN;
+        window.repaint();
+
         dealCards();
         topCard = deck.deal();
 
@@ -57,6 +68,8 @@ public class Game {
         }
 
         printWinner();
+        state = STATE_END;
+        window.repaint();
     }
 
     private void printInstructions() {
@@ -196,6 +209,24 @@ public class Game {
 
     public boolean ifGameOver() {
         return player1.getHand().isEmpty() || player2.getHand().isEmpty() || player1.isFailedDraw() && player2.isFailedDraw();
+    }
+
+    // Returns the winner to be used by the frontend for STATE_END
+    public int getWinner() {
+        if (player1.getHand().isEmpty()) {
+            return 1;
+        } else if (player2.getHand().isEmpty()) {
+            return 2;
+        } else if (deck.isEmpty()) {
+            if (player1.getHand().size() > player2.getHand().size()) {
+                return 1;
+            } else if (player2.getHand().size() > player1.getHand().size()) {
+                return 2;
+            } else {
+                return 3;
+            }
+        }
+        return -1;
     }
 
     public void printWinner() {
