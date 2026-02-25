@@ -1,5 +1,6 @@
 // Crazy 8's Card Game by Serena Yuan
 
+import javax.swing.*;
 import java.util.Scanner;
 
 public class Game {
@@ -11,6 +12,7 @@ public class Game {
 
     private GameView window;
     private int state;
+    private int playerTurn;
 
     public static final int STATE_INSTR = 0;
     public static final int STATE_MAIN = 1;
@@ -24,6 +26,7 @@ public class Game {
 
         this.window = new GameView(this);
         state = STATE_INSTR;
+        playerTurn = 1;
 
         String[] ranks = {"A", "2","3","4","5","6","7","8","9","10","J","Q","K"};
         String[] suits = {"Spades", "Hearts", "Diamonds", "Clubs"};
@@ -44,6 +47,14 @@ public class Game {
         return player2;
     }
 
+    public int getPlayerTurn() {
+        return playerTurn;
+    }
+
+    public Card getTopCard() {
+        return topCard;
+    }
+
     public void playGame() {
         printInstructions();
 
@@ -57,14 +68,19 @@ public class Game {
         topCard = deck.deal();
 
         while (true) {
+            playerTurn = 1;
             takeTurn(player1);
+            window.repaint();
             if (ifGameOver()) {
                 break;
             }
+            playerTurn = 2;
             takeTurn(player2);
+            window.repaint();
             if (ifGameOver()) {
                 break;
             }
+            window.repaint();
         }
 
         printWinner();
