@@ -191,6 +191,7 @@ public class Game {
                 if (!deck.isEmpty()) {
                     drawCard(p);
                     numDraws++;
+                    window.repaint();
                 } else {
                     System.out.println("The deck has run out of cards to draw.");
                     p.setFailedDraw(true);
@@ -211,7 +212,9 @@ public class Game {
             }
             chosen = p.getHand().get(index);
             if (chosen.getRank().equals("8")) {
+                topCard = chosen;
                 playEight();
+                window.repaint();
                 break;
             } else if (!isValid(chosen)) {
                 System.out.println("You cannot play this card. Choose a matching suit or rank.");

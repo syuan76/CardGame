@@ -41,29 +41,47 @@ public class GameView extends JFrame {
             g.drawString("- First to get rid of all their cards wins. Good luck, and have fun!", 20, 510);
             g.setColor(Color.MAGENTA);
             g.setFont(new Font("Serif", Font.PLAIN, 40));
-            g.drawString("Start by entering your names in the console!", 150, 600);
+            g.drawString("Start by entering your names in the console!", 145, 600);
         // Main game window
         } else if (backend.getState() == Game.STATE_MAIN) {
+            // Set background to white
             g.setColor(Color.WHITE);
             g.fillRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
-            g.setColor(Color.BLUE);
+            // Draw Top Card in the center of the window
             g.drawImage(backend.getTopCard().getImage(), 450, 300, 965/8, 1358/8, this);
+            // Label hands with player names
+            g.setColor(Color.BLUE);
             g.setFont(new Font("Serif", Font.BOLD, 25));
             g.drawString(backend.getPlayer1().getName(), 25, 60);
             g.drawString(backend.getPlayer2().getName(), 25, WINDOW_HEIGHT - 25);
+            // Show current player's cards, other player's cards are face down
             if (backend.getPlayerTurn() == 1) {
                 for (int i = 0; i < backend.getPlayer1().getHand().size(); i++) {
+                    // Card size is 1/8 of original file size
                     g.drawImage(backend.getPlayer1().getHand().get(i).getImage(), 25 + 20*i, 75, 965/8, 1358/8, this);
+                    // Label cards with their index
+                    g.setColor(Color.BLACK);
+                    g.setFont(new Font("Serif", Font.PLAIN, 15));
+                    g.drawString("[" + i + "]", 25 + 20*i, 260);
                 }
                 for (int i = 0; i < backend.getPlayer2().getHand().size(); i++) {
+                    // Card size is 1/8 of original file size
                     g.drawImage(hiddenCard, 25 + 20*i, WINDOW_HEIGHT - 225, 965/8, 1358/8, this);
+                    // Label cards with their index
+                    g.drawString("[" + i + "]", 25 + 20*i, WINDOW_HEIGHT - 235);
                 }
             } else if (backend.getPlayerTurn() == 2) {
                 for (int i = 0; i < backend.getPlayer1().getHand().size(); i++) {
                     g.drawImage(hiddenCard, 25 + 20 * i, 75, 965/8, 1358/8, this);
+                    // Label cards with their index
+                    g.setColor(Color.BLACK);
+                    g.setFont(new Font("Serif", Font.PLAIN, 15));
+                    g.drawString("[" + i + "]", 25 + 20*i, 260);
                 }
                 for (int i = 0; i < backend.getPlayer2().getHand().size(); i++) {
                     g.drawImage(backend.getPlayer2().getHand().get(i).getImage(), 25 + 20 * i, WINDOW_HEIGHT - 225, 965 / 8, 1358 / 8, this);
+                    // Label cards with their index
+                    g.drawString("[" + i + "]", 25 + 20*i, WINDOW_HEIGHT - 235);
                 }
             }
         // Game over window
@@ -74,9 +92,9 @@ public class GameView extends JFrame {
             g.setFont(new Font("Serif", Font.BOLD, 50));
             g.drawString("GAME OVER", 150, 100);
             if (backend.getWinner() == 1) {
-                g.drawString(backend.getPlayer1().getName() + "won!", 150, 300);
+                g.drawString(backend.getPlayer1().getName() + " won!", 150, 300);
             } else if (backend.getWinner() == 2) {
-                g.drawString(backend.getPlayer2().getName() + "won!", 150, 300);
+                g.drawString(backend.getPlayer2().getName() + " won!", 150, 300);
             } else if (backend.getWinner() == 3) {
                 g.drawString("The deck is empty and neither player can make progress anymore! The winner will be the one with the smallest number of cards in their hand.", 150, 300);
                 if (backend.getPlayer1().getHand().size() > backend.getPlayer2().getHand().size()) {
