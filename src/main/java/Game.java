@@ -180,7 +180,9 @@ public class Game {
         int index;
         Card chosen;
         // CONTENT STANDARD: Can use if, while, and for.
+        // If the player doesn't have a valid card to play, they must draw.
         while (!containsValidCard(p)) {
+            // A player cannot draw more than 3 times in one turn
             if (numDraws == 3) {
                 System.out.println("You have now drawn 3 times in a row, so we will skip your turn.");
                 return;
@@ -194,6 +196,7 @@ public class Game {
                     window.repaint();
                 } else {
                     System.out.println("The deck has run out of cards to draw.");
+                    // If both players have failedDraw = true, then the deck is empty and the game ends.
                     p.setFailedDraw(true);
                     return;
                 }
@@ -206,16 +209,20 @@ public class Game {
         while (true) {
             System.out.println("Enter the index of the card you would like to play: ");
             index = sc.nextInt();
+            sc.nextLine();
+            // Prompts the user to try again if they enter an invalid index
             if (index < 0 || index >= p.getHand().size()) {
                 System.out.println("Invalid index. Try again!");
                 continue;
             }
             chosen = p.getHand().get(index);
+            // 8 wildcard
             if (chosen.getRank().equals("8")) {
                 topCard = chosen;
                 playEight();
                 window.repaint();
                 break;
+            // Prompts the user to try again if they play an invalid card
             } else if (!isValid(chosen)) {
                 System.out.println("You cannot play this card. Choose a matching suit or rank.");
             } else {
@@ -227,7 +234,7 @@ public class Game {
     }
 
     public boolean ifGameOver() {
-        return player1.getHand().isEmpty() || player2.getHand().isEmpty() || player1.isFailedDraw() && player2.isFailedDraw();
+        return player1.getHand().isEmpty() || player2.getHand().isEmpty() || (player1.isFailedDraw() && player2.isFailedDraw());
     }
 
     // Returns the winner to be used by the frontend for STATE_END
@@ -249,10 +256,12 @@ public class Game {
     }
 
     public void printWinner() {
+        // When a player empties their hand, they win
         if (player1.getHand().isEmpty()) {
             System.out.println(player1.getName() + " won!");
         } else if (player2.getHand().isEmpty()) {
             System.out.println(player2.getName() + " won!");
+        // If the deck is empty and neither player can make anymore progress, the game is over and the winner is determined by the player with the least amount of cards in their hand.
         } else if (deck.isEmpty()) {
             System.out.println("The deck is empty and neither player can make progress anymore! The winner will be the one with the smallest number of cards in their hand.");
             if (player1.getHand().size() > player2.getHand().size()) {
