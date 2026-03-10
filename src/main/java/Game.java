@@ -30,7 +30,7 @@ public class Game {
 
         String[] ranks = {"A", "2","3","4","5","6","7","8","9","10","J","Q","K"};
         String[] suits = {"Spades", "Hearts", "Diamonds", "Clubs"};
-        int[] values   = {2,3,4,5,6,7,8,9,10,10,10,10,11};
+        int[] values   = {1,2,3,4,5,6,7,50,9,10,10,10,10,11};
 
         this.deck = new Deck(ranks, suits, values);
     }
@@ -167,6 +167,20 @@ public class Game {
         }
     }
 
+    // Method to check each players hand and add their score
+    public void checkScore(Player p){
+        // Reset Score
+        while (p.getPoints() > 0){
+            p.addPoints(-1);
+        }
+
+        // Add up score from the players hand
+        for (int i = 0; i < p.getHand().size(); i++){
+            p.addPoints(p.getHand().get(i).getValue());
+        }
+        System.out.println(p.getName() + " Score: " + p.getPoints());
+    }
+
     public void takeTurn(Player p) {
         Scanner sc = new Scanner(System.in);
 
@@ -174,6 +188,7 @@ public class Game {
         System.out.println(p.getName() + "'s Turn");
         System.out.println("Top card: " + topCard);
         showHand(p);
+        checkScore(p);
         String input;
         // numDraws keeps track of how many times a player has drawn in one round
         int numDraws = 0;

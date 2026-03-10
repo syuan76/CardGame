@@ -90,6 +90,8 @@ public class GameView extends JFrame {
         g.setColor(Color.BLUE);
         g.setFont(new Font("Serif", Font.BOLD, 50));
         g.drawString("GAME OVER", 150, 100);
+        g.drawString(backend.getPlayer1().getName() + " score: " + backend.getPlayer1().getPoints(), 150, 450);
+        g.drawString(backend.getPlayer2().getName() + " score: " + backend.getPlayer2().getPoints(), 150, 650);
         if (backend.getWinner() == 1) {
             g.drawString(backend.getPlayer1().getName() + " won!", 150, 300);
         } else if (backend.getWinner() == 2) {

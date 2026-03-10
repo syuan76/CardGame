@@ -12,7 +12,7 @@ public class Deck {
 
         for (int i = 0; i < ranks.length; i++) {
             for (int j = 0; j < suits.length; j++) {
-                cards.add(new Card(ranks[i], suits[j], values[j]));
+                cards.add(new Card(ranks[i], suits[j], values[i]));
             }
         }
 
