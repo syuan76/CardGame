@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class GameView extends JFrame {
     private final int WINDOW_WIDTH = 1000;
@@ -9,6 +11,9 @@ public class GameView extends JFrame {
     private Game backend;
     private Image hiddenCard;
 
+    private JPanel canvas;
+    private JButton restartButton;
+
     public GameView(Game backend) {
         this.backend = backend;
         hiddenCard = new ImageIcon("src/main/resources/back.png").getImage();
@@ -16,7 +21,54 @@ public class GameView extends JFrame {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setTitle("Crazy 8's");
         this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+
+        // 1. Create a custom JPanel to handle all the drawing
+        canvas = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g); // This ensures the background and components are drawn first
+
+                // Instructions window
+                if (backend.getState() == Game.STATE_INSTR) {
+                    paintInstructions(g);
+                    // Main game window
+                } else if (backend.getState() == Game.STATE_MAIN) {
+                    paintGame(g);
+                    // Game over window
+                } else if (backend.getState() == Game.STATE_END) {
+                    paintEnd(g);
+                }
+            }
+        };
+
+        // 2. Set the canvas layout to null so we can freely position the button
+        canvas.setLayout(null);
+        canvas.setBackground(Color.WHITE); // Set default background
+
+        // 3. Initialize the restart button
+        restartButton = new JButton("Play Again");
+        restartButton.setBounds(400, 400, 200, 50);
+        restartButton.setFont(new Font("Serif", Font.BOLD, 20));
+        restartButton.setVisible(false); // Hidden until the game ends
+
+        // Tell the button what to do when clicked
+        restartButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                restartButton.setVisible(false);
+                backend.restart();
+            }
+        });
+
+        // 4. Add the button to the canvas, and the canvas to the window
+        canvas.add(restartButton);
+        this.add(canvas);
+
         this.setVisible(true);
+    }
+
+    public void showRestartButton() {
+        restartButton.setVisible(true);
     }
 
     public void paintInstructions(Graphics g) {
@@ -103,20 +155,6 @@ public class GameView extends JFrame {
             } else {
                 g.drawString("Tie!", 250, 350);
             }
-        }
-    }
-
-    @Override
-    public void paint(Graphics g) {
-        // Instructions window
-        if (backend.getState() == Game.STATE_INSTR) {
-            paintInstructions(g);
-        // Main game window
-        } else if (backend.getState() == Game.STATE_MAIN) {
-            paintGame(g);
-        // Game over window
-        } else if (backend.getState() == Game.STATE_END) {
-            paintEnd(g);
         }
     }
 }
