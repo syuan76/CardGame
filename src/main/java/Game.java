@@ -61,6 +61,12 @@ public class Game {
         this.deck.shuffle();
         getPlayerNames();
 
+        // Moved the while loop into its own method so we can reuse it
+        runGameLoop();
+    }
+
+    // New method to handle the core game loop
+    public void runGameLoop() {
         state = STATE_MAIN;
         window.repaint();
 
@@ -85,7 +91,30 @@ public class Game {
 
         printWinner();
         state = STATE_END;
+        window.showRestartButton(); // Tell the UI to show the restart button
         window.repaint();
+    }
+
+    // New method to reset the game data and start a new round
+    public void restart() {
+        // 1. Clear player hands and reset draw states
+        player1.getHand().clear();
+        player2.getHand().clear();
+        player1.setFailedDraw(false);
+        player2.setFailedDraw(false);
+
+        // 2. Re-initialize and shuffle the deck
+        String[] ranks = {"A", "2","3","4","5","6","7","8","9","10","J","Q","K"};
+        String[] suits = {"Spades", "Hearts", "Diamonds", "Clubs"};
+        int[] values   = {2,3,4,5,6,7,8,9,10,10,10,10,11};
+
+        this.deck = new Deck(ranks, suits, values);
+        this.deck.shuffle();
+
+        // 3. Start the new round in a separate thread so the UI doesn't freeze
+        new Thread(() -> {
+            runGameLoop();
+        }).start();
     }
 
     private void printInstructions() {
